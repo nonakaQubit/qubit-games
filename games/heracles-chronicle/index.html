@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>ヘラクレス伝説外伝 〜双獅子の約束〜</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      html, body {
+        width: 100%;
+        height: 100%;
+        background: #0b0d14;
+        color: #f4f1e8;
+        font-family: 'DotGothic16', 'MS Gothic', 'Hiragino Kaku Gothic ProN', monospace;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #app {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at center, #181c2c 0%, #090b10 100%);
+      }
+      #game-canvas {
+        display: block;
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.85), 0 0 0 2px #3b374d;
+        background: #000;
+        cursor: pointer;
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-CU5CNVlm.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" width="960" height="540"></canvas>
+    </div>
+  </body>
+</html>
