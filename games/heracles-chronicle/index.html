@@ -14,6 +14,7 @@
         padding: 0;
         user-select: none;
         -webkit-user-select: none;
+        -webkit-touch-callout: none;
       }
       html, body {
         width: 100%;
@@ -22,18 +23,25 @@
         color: #f4f1e8;
         font-family: 'DotGothic16', 'MS Gothic', 'Hiragino Kaku Gothic ProN', monospace;
         overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        touch-action: none;
       }
       #app {
         position: relative;
         width: 100vw;
         height: 100vh;
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
         background: radial-gradient(circle at center, #181c2c 0%, #090b10 100%);
+      }
+      #screen-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 1 1 auto;
+        min-height: 0;
+        width: 100%;
       }
       #game-canvas {
         display: block;
@@ -43,12 +51,133 @@
         background: #000;
         cursor: pointer;
       }
+
+      /* Mobile / Handheld Bottom Controller */
+      #pad-dock {
+        display: none;
+        width: 100%;
+        max-width: 540px;
+        padding: 14px 22px 22px;
+        justify-content: space-between;
+        align-items: center;
+        flex: 0 0 auto;
+        background: linear-gradient(180deg, rgba(16, 20, 34, 0.92), rgba(9, 11, 16, 0.98));
+        border-top: 2px solid #2d344d;
+      }
+      body.show-pad #pad-dock {
+        display: flex;
+      }
+      @media (pointer: coarse), (max-width: 768px) {
+        #pad-dock {
+          display: flex;
+        }
+        #app {
+          justify-content: space-between;
+        }
+      }
+
+      .dpad {
+        display: grid;
+        grid-template-columns: 52px 52px 52px;
+        grid-template-rows: 52px 52px 52px;
+        gap: 4px;
+      }
+      .dpad-btn {
+        background: #232942;
+        border: 2px solid #4e587d;
+        border-radius: 10px;
+        color: #e8ecf8;
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      .dpad-btn:active, .dpad-btn.active {
+        background: #3d4b78;
+        border-color: #ffd166;
+        transform: scale(0.95);
+      }
+      .dpad-center {
+        background: #171b2b;
+        border-radius: 8px;
+        border: 1px solid #2b324d;
+      }
+
+      .ab-group {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+      }
+      .ab-btn {
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        border: 3px solid #e0c068;
+        font-family: inherit;
+        font-size: 20px;
+        font-weight: bold;
+        color: #fff;
+        cursor: pointer;
+        box-shadow: 0 4px 0 rgba(0, 0, 0, 0.6);
+      }
+      .ab-btn:active {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
+      }
+      #btn-b {
+        background: #2f4b7c;
+        margin-top: 22px;
+      }
+      #btn-a {
+        background: #a83328;
+        margin-bottom: 18px;
+      }
+      #pad-toggle {
+        position: fixed;
+        bottom: 8px;
+        right: 8px;
+        z-index: 20;
+        background: rgba(18, 22, 38, 0.82);
+        color: #cfd8eb;
+        border: 1px solid #4a5478;
+        border-radius: 6px;
+        padding: 4px 9px;
+        font-family: inherit;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      @media (pointer: coarse), (max-width: 768px) {
+        #pad-toggle {
+          display: none;
+        }
+      }
     </style>
-    <script type="module" crossorigin src="./assets/index-CU5CNVlm.js"></script>
+    <script type="module" crossorigin src="./assets/index-BWMRONZ2.js"></script>
   </head>
   <body>
     <div id="app">
-      <canvas id="game-canvas" width="960" height="540"></canvas>
+      <div id="screen-wrap">
+        <canvas id="game-canvas" width="960" height="540"></canvas>
+      </div>
+      <div id="pad-dock" aria-label="ゲームコントローラー">
+        <div class="dpad">
+          <div></div>
+          <button class="dpad-btn" data-dir="up" aria-label="上">▲</button>
+          <div></div>
+          <button class="dpad-btn" data-dir="left" aria-label="左">◀</button>
+          <div class="dpad-center"></div>
+          <button class="dpad-btn" data-dir="right" aria-label="右">▶</button>
+          <div></div>
+          <button class="dpad-btn" data-dir="down" aria-label="下">▼</button>
+          <div></div>
+        </div>
+        <div class="ab-group">
+          <button class="ab-btn" id="btn-b" aria-label="メニュー・戻る">B</button>
+          <button class="ab-btn" id="btn-a" aria-label="決定・しらべる">A</button>
+        </div>
+      </div>
     </div>
+    <button id="pad-toggle" title="バーチャルパッド表示切替">🎮 パッド</button>
   </body>
 </html>
